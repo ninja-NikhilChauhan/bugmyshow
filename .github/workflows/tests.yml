@@ -1,0 +1,14 @@
+# Session 9: run BugMyShow's tests on every push and pull request.
+# Copy this file into your BugMyShow repository as .github/workflows/tests.yml, commit and push.
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
