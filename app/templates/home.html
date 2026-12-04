@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Now showing</h1>
+<ul class="shows">
+  {% for s in shows %}
+  <li>
+    <a href="/shows/{{ s.id }}">{{ s.title }}</a>
+    · Screen {{ s.screen }} · {% if s.starts[:10] != today %}{{ s.starts[:10] }} {% endif %}{{ s.starts | show_time }}
+    · {% if s.started %}started{% else %}{{ s.left }} seats left{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

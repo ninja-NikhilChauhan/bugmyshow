@@ -1,0 +1,13 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #1d1d2b; background: #f7f6fb; }
+nav { background: #d6214b; color: white; padding: 0.6rem 1rem; display: flex; gap: 1rem; }
+nav a { color: white; text-decoration: none; }
+main { max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.screen { text-align: center; background: #ddd; margin: 1rem 0; padding: 0.2rem; font-size: 0.8rem; }
+.row { display: flex; gap: 0.3rem; margin-bottom: 0.3rem; justify-content: center; }
+.seat { width: 2.6rem; padding: 0.3rem 0; border: 1px solid #3a9d5d; background: white; border-radius: 4px; }
+.seat.picked { background: #3a9d5d; color: white; }
+.seat.sold, .seat.held { background: #ccc; border-color: #ccc; color: #777; }
+.error, .notice { color: #d6214b; font-weight: bold; }
+table { border-collapse: collapse; margin: 0.5rem 0 1rem; }
+td, th { padding: 0.3rem 0.8rem; text-align: left; border-bottom: 1px solid #e4e2ef; }
+button { background: #d6214b; color: white; border: 0; padding: 0.4rem 0.9rem; border-radius: 4px; }

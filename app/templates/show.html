@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ show.title }} · BugMyShow{% endblock %}
+{% block content %}
+<h1>{{ show.title }}</h1>
+<p>Screen {{ show.screen }} · {{ show.starts | show_time }} · {{ show.minutes }} min{% if not started %} · {{ left }} seats left{% endif %}</p>
+{% if started %}<p class="notice">This show started at {{ show.starts | show_time }}. Booking is closed.</p>{% endif %}
+<p class="legend">Regular {{ regular | rupees }} · Recliner (row {{ recliner_row }}) {{ recliner | rupees }} · Up to {{ max_seats }} seats per booking · Seats you pick are held for 5 minutes while you check out.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<div class="screen">SCREEN THIS WAY</div>
+<div class="seatmap">
+  {% for row in rows %}
+  <div class="row">
+    {% for seat, state in row %}
+    <button type="button" class="seat {{ state }}" data-seat="{{ seat }}" data-state="{{ state }}"
+            aria-label="{{ seat }} {{ state }}" aria-pressed="false" {% if state != "free" %}disabled{% endif %}>{{ seat }}</button>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+<form method="post" action="/shows/{{ show.id }}/hold">
+  <input type="hidden" name="seats" id="seats" value="">
+  <p id="picked">No seats selected</p>
+  <button type="submit">Continue to checkout</button>
+</form>
+<script src="/static/seats.js"></script>
+{% endblock %}

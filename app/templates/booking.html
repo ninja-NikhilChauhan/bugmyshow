@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Booking {{ booking.id }} · BugMyShow{% endblock %}
+{% block content %}
+<h1>Booking {{ booking.id }}: {{ booking.status }}</h1>
+<p>{{ show.title }} · Screen {{ show.screen }} · {{ show.starts | show_time }}</p>
+<p>Seats {{ booking.seats | join(", ") }} · Paid {{ booking.amount_paise | rupees }}</p>
+{% if booking.status == "confirmed" %}
+<form method="post" action="/bookings/{{ booking.id }}/cancel"><button type="submit">Cancel booking</button></form>
+{% else %}
+<p>This booking is cancelled. Its seats are back on sale.</p>
+{% endif %}
+<p><a href="/shows/{{ show.id }}">Back to the seat map</a> · <a href="/">All shows</a></p>
+{% endblock %}

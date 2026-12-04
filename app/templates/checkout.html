@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Checkout · BugMyShow{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<p>{{ show.title }} · Screen {{ show.screen }} · {{ show.starts | show_time }} · Seats {{ hold.seats | join(", ") }}</p>
+<p class="legend">Your seats are held for {{ hold_minutes }} minutes. Children pay half price for their seat. One coupon per booking. Up to {{ max_seats }} seats per booking.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/checkout/{{ hold.id }}/tickets">
+  <table>
+    <tr><th>Seat</th><th>Ticket</th><th>Child?</th><th>Price</th></tr>
+    {% for seat in hold.seats %}
+    <tr><td>{{ seat }}</td>
+        <td>{{ "Child" if seat in hold.child_seats else "Adult" }}</td>
+        <td><input type="checkbox" name="child_{{ seat }}" value="1" aria-label="Child ticket for {{ seat }}" {% if seat in hold.child_seats %}checked{% endif %}></td>
+        <td>{{ totals.prices[seat] | rupees }}</td></tr>
+    {% endfor %}
+  </table>
+  <button type="submit">Update tickets</button>
+</form>
+<form method="post" action="/checkout/{{ hold.id }}/coupon">
+  <input name="code" placeholder="Coupon code" aria-label="Coupon code">
+  <button type="submit">Apply coupon</button>
+</form>
+{% if hold.coupons %}<p>Coupon applied: {{ hold.coupons | join(", ") }}</p>{% endif %}
+<table class="totals">
+  <tr><td>Tickets</td><td>{{ totals.subtotal | rupees }}</td></tr>
+  <tr><td>Discount</td><td>-{{ totals.discount | rupees }}</td></tr>
+  <tr><td>Convenience fee</td><td>{{ totals.fee | rupees }}</td></tr>
+  <tr><th>Total</th><th>{{ totals.total | rupees }}</th></tr>
+</table>
+<form method="post" action="/checkout/{{ hold.id }}/pay"><button type="submit">Pay {{ totals.total | rupees }}</button></form>
+{% endblock %}
